@@ -22,9 +22,9 @@ use Flarum\User\User;
  */
 final class PageBuilderArticles
 {
-    private const RECORD = 'Ernestdefoe\\PageBuilder\\Content\\ContentRecord';
-    private const TYPE = 'Ernestdefoe\\PageBuilder\\Content\\ContentType';
-    private const ACCESS = 'Ernestdefoe\\PageBuilder\\Content\\ContentAccess';
+    private const RECORD = 'ErnestDefoe\\PageBuilder\\Content\\ContentRecord';
+    private const TYPE = 'ErnestDefoe\\PageBuilder\\Content\\ContentType';
+    private const ACCESS = 'ErnestDefoe\\PageBuilder\\Content\\ContentAccess';
 
     public function __construct(protected Images $images)
     {

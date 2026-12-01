@@ -61,7 +61,7 @@ final class Images
      */
     public function cover(?User $user): ?string
     {
-        $class = 'Ernestdefoe\\Backdrop\\CoverStore';
+        $class = 'ErnestDefoe\\Backdrop\\CoverStore';
 
         if (! $user || ! $user->getAttribute('backdrop_cover') || ! $this->extensions->isEnabled('ernestdefoe-backdrop') || ! class_exists($class)) {
             return null;

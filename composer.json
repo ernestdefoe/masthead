@@ -22,6 +22,11 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/backdrop": "<1.0.2",
+        "ernestdefoe/page-builder": "<3.18.2",
+        "ernestdefoe/wardrobe": "<1.1.7"
+    },
     "suggest": {
         "flarum/tags": "The Browse the forum grid, the tag chips and a tag as the hero source.",
         "flarum/sticky": "Sticky discussions as the hero source.",
