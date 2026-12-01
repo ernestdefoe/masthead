@@ -52,7 +52,15 @@
                 "color": "#ffffff"
             },
             "optional-dependencies": [
-                "fof/polls"
+                "fof/polls",
+                "flarum/tags",
+                "flarum/sticky",
+                "fof/upload",
+                "ernestdefoe/page-builder",
+                "ernestdefoe/header-nav",
+                "ernestdefoe/backdrop",
+                "ernestdefoe/picks",
+                "fof/forum-widgets-core"
             ]
         }
     },
