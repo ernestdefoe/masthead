@@ -1,12 +1,11 @@
 import app from 'flarum/forum/app';
 import Link from 'flarum/common/components/Link';
 import listItems from 'flarum/common/helpers/listItems';
-import Icon from 'flarum/common/components/Icon';
 
 /**
  * Everything that says who the author is, as one row beside their name: the
- * first displayed group as a text chip (its icon, when it has one, and
- * "Moderator"), core's own user badges
+ * first displayed group as a text chip ("Moderator") followed by its icon as
+ * core's round badge, like every other group, core's own user badges
  * (suspended, other groups, anything an extension adds to User.badges()) and
  * fof/badges' earned badges as labelled chips.
  *
@@ -42,7 +41,10 @@ export default function userBadges(user: any) {
 
   const group = firstGroup(user);
   const core = user.badges?.();
-  if (group && core?.has?.('group' + group.id())) core.remove('group' + group.id());
+  // The chip carries the group's name; core's own round badge carries its
+  // icon, as it does for every other group. A group without an icon would
+  // only leave an empty circle there, so that badge goes.
+  if (group && !group.icon?.() && core?.has?.('group' + group.id())) core.remove('group' + group.id());
 
   const fof = earned(user);
   const more = Math.max(0, (user.attribute?.('badgeCount') || 0) - fof.length);
@@ -55,7 +57,6 @@ export default function userBadges(user: any) {
     <span className="MastheadBadges">
       {group ? (
         <span className="MastheadGroupBadge" style={group.color() ? { '--mh-tag': group.color() } : undefined}>
-          {group.icon?.() ? <Icon name={group.icon()} className="MastheadGroupBadge-icon" /> : null}
           {group.nameSingular()}
         </span>
       ) : null}
