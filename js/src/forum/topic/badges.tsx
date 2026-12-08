@@ -1,10 +1,12 @@
 import app from 'flarum/forum/app';
 import Link from 'flarum/common/components/Link';
 import listItems from 'flarum/common/helpers/listItems';
+import Icon from 'flarum/common/components/Icon';
 
 /**
  * Everything that says who the author is, as one row beside their name: the
- * first displayed group as a text chip ("Moderator"), core's own user badges
+ * first displayed group as a text chip (its icon, when it has one, and
+ * "Moderator"), core's own user badges
  * (suspended, other groups, anything an extension adds to User.badges()) and
  * fof/badges' earned badges as labelled chips.
  *
@@ -53,6 +55,7 @@ export default function userBadges(user: any) {
     <span className="MastheadBadges">
       {group ? (
         <span className="MastheadGroupBadge" style={group.color() ? { '--mh-tag': group.color() } : undefined}>
+          {group.icon?.() ? <Icon name={group.icon()} className="MastheadGroupBadge-icon" /> : null}
           {group.nameSingular()}
         </span>
       ) : null}
