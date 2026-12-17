@@ -293,6 +293,23 @@ export default function topic() {
     }
   });
 
+  /*
+   * 🚨 And after the reply box. Core 2.0 draws the end items BEFORE "Write a
+   * reply", so on a phone "More in" sat between the last post and the reply
+   * box (Ben, Discord 2026-11-27). 2.1 puts the reply box in the end items
+   * itself, ahead of ours, which is why the beta looked right. Moving it in
+   * the finished view keeps it last on both.
+   */
+  extend('flarum/forum/components/PostStream', 'view', function (this: any, vdom: any) {
+    const children = vdom?.children;
+    if (!Array.isArray(children)) return;
+
+    const more = children.findIndex((child: any) => child?.key === 'mastheadMore');
+    const reply = children.findIndex((child: any) => child?.key === 'reply');
+
+    if (more !== -1 && reply > more) children.splice(reply, 0, children.splice(more, 1)[0]);
+  });
+
   // The opening post's polls, when the admin moved them to the sidebar: drawn
   // there instead (PollCard), so never twice. Taken out of the finished view,
   // after every extension's `content` has run, so the order fof/polls and
