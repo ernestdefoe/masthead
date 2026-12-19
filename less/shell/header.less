@@ -145,8 +145,8 @@
     .App-header {
       position: fixed;
       top: 0;
-      right: 0;
-      left: 0;
+      inset-inline-end: 0;
+      inset-inline-start: 0;
 
       &:has(.Dropdown.open) {
         z-index: @zindex-dropdown;
@@ -158,7 +158,7 @@
   .MastheadPinMarker {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 1px;
     height: calc(var(--mh-bar-h) - var(--mh-bar-compact));
     pointer-events: none;
@@ -251,7 +251,7 @@ html:not(#x-hi) .MastheadStrip-title {
   font-size: 14px;
   font-weight: 700;
   color: var(--mh-on-dark);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -313,7 +313,7 @@ html.mh-titled {
 }
 
 .MastheadStrip-controls {
-  margin-left: auto;
+  margin-inline-start: auto;
 
   .Header-controls {
     display: flex;

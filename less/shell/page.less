@@ -121,15 +121,15 @@ body,
   }
 
   .IndexPage .DiscussionList-discussions > li:first-child .DiscussionListItem {
-    border-top-left-radius: calc(var(--mh-radius) - 1px);
-    border-top-right-radius: calc(var(--mh-radius) - 1px);
+    border-start-start-radius: calc(var(--mh-radius) - 1px);
+    border-start-end-radius: calc(var(--mh-radius) - 1px);
   }
 
   // The last row closes the card, unless "Load more" has a button under it.
   .IndexPage .DiscussionList:not(:has(.DiscussionList-loadMore > *)) .DiscussionList-discussions > li:last-child .DiscussionListItem {
     border-bottom: 0;
-    border-bottom-left-radius: calc(var(--mh-radius) - 1px);
-    border-bottom-right-radius: calc(var(--mh-radius) - 1px);
+    border-end-start-radius: calc(var(--mh-radius) - 1px);
+    border-end-end-radius: calc(var(--mh-radius) - 1px);
   }
 
   // An empty list: core's 40px top margin sat inside the card with nothing

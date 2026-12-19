@@ -75,22 +75,23 @@
   // The track: a thin line, the part already read a shade darker, the
   // visible stretch the accent bar.
   .MastheadRail .Scrubber-scrollbar {
-    margin: 0 0 0 6px;
+    margin-block: 0;
+    margin-inline: 6px 0;
     height: 420px; // core's JS still caps it to the window
   }
 
   .MastheadRail .Scrubber-before,
   .MastheadRail .Scrubber-after {
-    border-left: 3px solid var(--mh-line);
+    border-inline-start: 3px solid var(--mh-line);
   }
 
   .MastheadRail .Scrubber-before {
-    border-left-color: color-mix(in srgb, var(--mh-muted) 45%, var(--mh-line));
+    border-inline-start-color: color-mix(in srgb, var(--mh-muted) 45%, var(--mh-line));
   }
 
   .MastheadRail .Scrubber-bar {
     width: 7px;
-    margin-left: -2px;
+    margin-inline-start: -2px;
     border-radius: 4px;
     background: var(--mh-accent);
   }
@@ -98,8 +99,8 @@
   // Core makes the label the scrollbar's full width AND offsets it to the
   // right, which in a 132px rail runs off the page at tablet width.
   .MastheadRail .Scrubber-info {
-    left: 16px;
-    right: 0;
+    inset-inline-start: 16px;
+    inset-inline-end: 0;
     width: auto;
     white-space: nowrap;
   }
@@ -126,9 +127,9 @@
   }
 
   .MastheadRail .Scrubber-unread {
-    border-left: 3px dashed var(--mh-accent);
+    border-inline-start: 3px dashed var(--mh-accent);
     background: none;
-    padding-left: 16px;
+    padding-inline-start: 16px;
     color: var(--mh-accent);
     font-size: 12px;
     text-transform: none;
@@ -138,7 +139,7 @@
   // fof/best-answer's answer, at its place on the track.
   .MastheadRail-best {
     position: absolute;
-    left: -6px;
+    inset-inline-start: -6px;
     // Above ernestdefoe/ridge's post-marks layer (2) and the handle (3), so
     // the marker stays clickable with Ridge on.
     z-index: 4;

@@ -123,7 +123,7 @@
 
   .EventPost-icon {
     position: static;
-    margin-right: 6px;
+    margin-inline-end: 6px;
     float: none;
   }
 }
@@ -155,10 +155,10 @@
   .Post-footer,
   .Post-actions {
     max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 28px;
-    padding-right: 28px;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    padding-inline-start: 28px;
+    padding-inline-end: 28px;
   }
 
   .Post-body {
@@ -182,9 +182,10 @@
     // A real quotation, not a card: the accent rule and an italic voice.
     blockquote {
       margin: 0 0 1em;
-      padding: 4px 0 4px 20px;
+      padding-block: 4px;
+      padding-inline: 20px 0;
       border: 0;
-      border-left: 4px solid var(--mh-accent);
+      border-inline-start: 4px solid var(--mh-accent);
       background: none;
       border-radius: 0;
       font-size: 20px;
