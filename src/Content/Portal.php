@@ -11,6 +11,9 @@ namespace ErnestDefoe\Masthead\Content;
 
 use ErnestDefoe\Masthead\ActiveTheme;
 use ErnestDefoe\Masthead\Portal\Payload;
+use ErnestDefoe\Masthead\Settings;
+use Flarum\Api\Client;
+use Flarum\Extension\ExtensionManager;
 use Flarum\Forum\Content\Index;
 use Flarum\Frontend\Document;
 use Flarum\Http\RequestUtil;
@@ -26,7 +29,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 final class Portal
 {
-    public function __construct(protected Payload $payload, protected UrlGenerator $url, protected ActiveTheme $theme, protected Index $index)
+    public function __construct(protected Payload $payload, protected UrlGenerator $url, protected ActiveTheme $theme, protected Index $index, protected Settings $settings, protected Client $api, protected ExtensionManager $extensions)
     {
     }
 
@@ -51,6 +54,32 @@ final class Portal
         $data = $this->payload->for($actor);
         $document->payload['mastheadPortal'] = $data;
 
+        /*
+         * The featured story's picture is the portal's largest paint, and the
+         * browser would only find it once the app has booted and drawn the
+         * hero. Named in the head, it downloads alongside the bundle instead
+         * of after it.
+         *
+         * 🚨 No fetchpriority="high" here: the bundle has to arrive first, or
+         * nothing paints at all. At the default priority the browser fetches
+         * the picture behind the scripts (Lighthouse mobile, simulated: LCP
+         * 7.4 s; high priority 7.6 s; no preload 7.8 s). The <img> itself
+         * still asks for high priority once the hero is drawn.
+         */
+        $feature = $data['hero'][0] ?? null;
+        if ($feature && ! empty($feature['image']) && $this->settings->look()['hero'] !== 'off') {
+            $document->head[] = '<link rel="preload" as="image" href="'.e($feature['image']).'">';
+        }
+
+        /*
+         * The first page of Latest discussions, as core's own endpoint gives
+         * it to LatestPanel. Fetched in the browser after boot, it arrived a
+         * round trip late and pushed everything below it down the page.
+         */
+        if ($latest = $this->latest($request)) {
+            $document->payload['mastheadLatest'] = $latest;
+        }
+
         $items = '';
         foreach ($data['hero'] as $story) {
             $href = $story['kind'] === 'article'
@@ -65,5 +94,32 @@ final class Portal
         }
 
         return $document;
+    }
+
+    /**
+     * The same request LatestPanel makes for its Latest tab (keep the two in
+     * step): the actor's own view, through every extension's visibility
+     * rules. Null when the API refuses it, and the panel then asks itself.
+     */
+    private function latest(Request $request): ?object
+    {
+        $include = ['user'];
+        if ($this->extensions->isEnabled('flarum-tags')) {
+            $include[] = 'tags';
+        }
+        if ($this->settings->showLastReply()) {
+            $include[] = 'lastPostedUser';
+        }
+
+        $response = $this->api
+            ->withParentRequest($request)
+            ->withQueryParams(['page' => ['limit' => 8], 'sort' => '-lastPostedAt', 'include' => implode(',', $include)])
+            ->get('/discussions');
+
+        if ($response->getStatusCode() !== 200) {
+            return null;
+        }
+
+        return json_decode((string) $response->getBody(), false);
     }
 }

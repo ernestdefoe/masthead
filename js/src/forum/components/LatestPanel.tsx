@@ -39,8 +39,22 @@ function load(which: Tab): Promise<void> {
   const cached = lists[which];
   if (cached && Date.now() - cached.at < 60_000) return Promise.resolve();
 
+  // A full page load of the portal ships the Latest tab (Content\Portal), so
+  // it draws with the rest of the page instead of a round trip later.
+  const preloaded = (app.data as any).mastheadLatest;
+  if (which === 'latest' && preloaded) {
+    delete (app.data as any).mastheadLatest;
+    lists.latest = { items: app.store.pushPayload<any[]>(preloaded) as any[], at: Date.now() };
+
+    return Promise.resolve();
+  }
+
   // lastPostedUser as core's discussion list loads it: eager, one query.
-  const params: any = { page: { limit: LIMIT }, include: showLastReply() ? 'user,tags,lastPostedUser' : 'user,tags' };
+  // 🚨 Tags only with flarum/tags: core refuses an include it doesn't know
+  // (400), which left the panel loading for ever. Content\Portal::latest()
+  // asks for the same.
+  const include = ['user', ...('flarum-tags' in flarum.extensions ? ['tags'] : []), ...(showLastReply() ? ['lastPostedUser'] : [])];
+  const params: any = { page: { limit: LIMIT }, include: include.join(',') };
 
   if (which === 'top') {
     params.sort = '-commentCount';

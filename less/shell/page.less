@@ -41,6 +41,14 @@ body,
   flex: 1 0 auto;
 }
 
+// While a page waits on its lazy chunk (a discussion's post stream in Flarum
+// 2) it holds only core's spinner, so the footer stood in view and was pushed
+// down when the posts arrived: a layout shift Lighthouse counted (0.061 on a
+// phone). The page keeps a screen's height until then; loaded, it is as it was.
+.Page-main:has(> .LoadingIndicator-container) {
+  min-height: 100dvh;
+}
+
 // min-width: 0 on the children of every flex row the page is built from.
 // Flex children default to min-width: auto, so one wide card in the page
 // content (Story Chain's, on /all) stretched it and the whole page scrolled

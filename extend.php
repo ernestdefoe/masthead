@@ -69,11 +69,14 @@ return [
             $document->meta['theme-color'] = $look['bar'];
 
             if ($fonts) {
-                // The two faces every page uses above the fold. The rest load
-                // on demand, by unicode-range, only when a page needs them.
+                // The two faces every page's largest text uses: the body, and
+                // Barlow 700 for the hero, discussion and widget titles. 🚨 Not
+                // 800 (the brand name only): with 800 preloaded instead, 700
+                // arrived after the first paint and its swap moved the page.
+                // The rest load on demand, by unicode-range.
                 $assets = resolve(Filesystem::class)->disk('flarum-assets');
 
-                foreach (['figtree-latin-wght-normal', 'barlow-condensed-latin-800-normal'] as $face) {
+                foreach (['figtree-latin-wght-normal', 'barlow-condensed-latin-700-normal'] as $face) {
                     $document->head[] = '<link rel="preload" href="'.e($assets->url('extensions/ernestdefoe-masthead/fonts/'.$face.'.woff2')).'" as="font" type="font/woff2" crossorigin>';
                 }
             }
@@ -99,6 +102,16 @@ return [
         ->content(function (Document $document) {
             $document->payload['mastheadPresets'] = Presets::ALL;
         }),
+
+    /*
+     * Styles for another extension's features, compiled only while it is
+     * enabled: every page's stylesheet carries them otherwise. Core rebuilds
+     * the stylesheet whenever an extension is enabled or disabled.
+     */
+    (new Extend\Conditional())
+        ->whenExtensionEnabled('fof-polls', fn () => [(new Extend\Frontend('forum'))->css(__DIR__.'/less/optional/polls.less')])
+        ->whenExtensionEnabled('fof-forum-widgets-core', fn () => [(new Extend\Frontend('forum'))->css(__DIR__.'/less/optional/fof-widgets.less')])
+        ->whenExtensionEnabled('ernestdefoe-picks', fn () => [(new Extend\Frontend('forum'))->css(__DIR__.'/less/optional/picks.less')]),
 
     new Extend\Locales(__DIR__.'/locale'),
 
