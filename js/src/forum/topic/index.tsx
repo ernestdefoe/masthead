@@ -253,6 +253,10 @@ export default function topic() {
       const holder = (img.parentElement?.matches('a') ? img.parentElement : img) as Element;
       if (!holder.parentElement?.classList.contains('Post-body')) return;
 
+      // The empty link around it (fof/upload's) would keep a space at the
+      // start of the next line.
+      if (holder !== img && !holder.textContent?.trim() && holder.querySelectorAll('img').length === 1) holder.classList.add('MastheadLead-source');
+
       // The <br>s next to it, and whether nothing but them lies that way.
       const breaks = (from: ChildNode | null, step: 'nextSibling' | 'previousSibling') => {
         const found: Element[] = [];
