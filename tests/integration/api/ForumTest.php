@@ -59,6 +59,7 @@ class ForumTest extends MastheadTestCase
         );
         $this->assertSame(12, $forum['mastheadTagCount']);
         $this->assertSame('both', $forum['mastheadPictures']);
+        $this->assertSame('fill', $forum['mastheadCover'], 'The banner fills its frame by default, as before');
         $this->assertTrue($forum['mastheadHeroTags']);
         $this->assertTrue($forum['mastheadTagsPage']);
         $this->assertTrue($forum['mastheadScrubber'], 'The scrubber rail is on by default');
@@ -112,6 +113,20 @@ class ForumTest extends MastheadTestCase
     {
         $this->setting('ernestdefoe-masthead.pictures', 'backdrop');
         $this->assertSame('backdrop', $this->forum()['mastheadPictures']);
+    }
+
+    #[Test]
+    public function the_banner_can_show_the_whole_picture()
+    {
+        $this->setting('ernestdefoe-masthead.cover', 'whole');
+        $this->assertSame('whole', $this->forum()['mastheadCover']);
+    }
+
+    #[Test]
+    public function an_unknown_cover_value_reads_as_fill()
+    {
+        $this->setting('ernestdefoe-masthead.cover', 'stretch');
+        $this->assertSame('fill', $this->forum()['mastheadCover']);
     }
 
     #[Test]

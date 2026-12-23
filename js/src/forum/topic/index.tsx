@@ -188,12 +188,29 @@ export default function topic() {
 
     const image = bannerFor(post);
     if (image) {
+      // "Show the whole picture": the banner takes the picture's own shape,
+      // known from the width and height in the post's HTML before it loads,
+      // so nothing below moves; never taller than the picture itself. A
+      // picture of unknown size gets a fixed 16:9 frame instead.
+      const whole = app.forum.attribute<string>('mastheadCover') === 'whole';
+      const known = whole && image.width && image.height;
+
       content.unshift(
         // 🚨 No key: core's content() array is unkeyed, and one keyed child
         // among unkeyed siblings is a Mithril error that blanks the post.
-        <div className="MastheadLead">
-          <img src={image} alt="" loading="eager" decoding="async" />
-        </div>
+        // A link either way: the copy in the body is hidden while the banner
+        // shows, so this is where the whole, full-size picture opens.
+        <a
+          className={'MastheadLead' + (whole ? ' MastheadLead--whole' : '')}
+          href={image.full}
+          target="_blank"
+          rel="noopener"
+          aria-label={extractText(t('topic.open_picture'))}
+          title={extractText(t('topic.open_picture'))}
+          style={known ? { '--mh-lead-ratio': `${image.width} / ${image.height}`, '--mh-lead-h': `${image.height}px` } : undefined}
+        >
+          <img src={image.src} alt="" loading="eager" decoding="async" />
+        </a>
       );
     }
   });
@@ -212,8 +229,22 @@ export default function topic() {
     // banner never matches one.
     const image = !this.isEditing() ? bannerFor(post) : null;
 
+    // Only the first copy: the banner is the post's first picture, and the
+    // same picture used again further down stays where its author put it.
+    let found = false;
+    this.element.querySelectorAll('.Post-body .MastheadLead-source').forEach((el: Element) => el.classList.remove('MastheadLead-source'));
     this.element.querySelectorAll('.Post-body img').forEach((img: HTMLImageElement) => {
-      img.classList.toggle('MastheadLead-source', !!image && img.getAttribute('src') === image);
+      if (found || !image || img.getAttribute('src') !== image.src) return;
+      found = true;
+      img.classList.add('MastheadLead-source');
+
+      // The paragraph that held only this picture (fof/upload wraps it in a
+      // link) would stay behind as an empty line under the banner: hide it
+      // too, but never one with words or another picture in it.
+      const block = img.closest('p');
+      if (block && !block.textContent?.trim() && block.querySelectorAll('img, video, iframe, audio, object').length === 1) {
+        block.classList.add('MastheadLead-source');
+      }
     });
   };
 

@@ -91,6 +91,17 @@ final class Settings
 
     public const PICTURE_MODES = ['both', 'image', 'backdrop', 'off'];
 
+    /**
+     * How a discussion's banner shows its picture: cropped to fill the wide
+     * banner (the default), or whole, in its own shape, with a quiet
+     * background beside it. Serialised to the forum as mastheadCover
+     * (topic/index.tsx). Either way a click on the banner opens the full
+     * picture, since its copy in the post is hidden while the banner shows.
+     */
+    public const COVER = self::PREFIX.'cover';
+
+    public const COVER_MODES = ['fill', 'whole'];
+
     // serialised to the forum, read by the portal's Hero: the tag on each story
     public const HERO_TAGS = self::PREFIX.'hero_tags';
 

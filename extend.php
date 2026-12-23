@@ -137,6 +137,7 @@ return [
         ->default('ernestdefoe-masthead.pin_header', true)
         ->default('ernestdefoe-masthead.polls', 'post')
         ->default('ernestdefoe-masthead.pictures', 'both')
+        ->default('ernestdefoe-masthead.cover', 'fill')
         ->default('ernestdefoe-masthead.hero_tags', true)
         ->default('ernestdefoe-masthead.tags_page', true)
         ->default('ernestdefoe-masthead.show_views', true)
@@ -164,6 +165,8 @@ return [
         ->serializeToForum('mastheadShowName', 'ernestdefoe-masthead.show_name', fn ($v) => $v === null || $v === '' ? null : (bool) $v)
         // read by the article's lead image
         ->serializeToForum('mastheadPictures', 'ernestdefoe-masthead.pictures', fn ($v) => in_array($v, Settings::PICTURE_MODES, true) ? $v : 'both')
+        // read by the article's lead image: cropped to fill, or whole
+        ->serializeToForum('mastheadCover', 'ernestdefoe-masthead.cover', fn ($v) => in_array($v, Settings::COVER_MODES, true) ? $v : 'fill')
         // read by the portal's Hero
         ->serializeToForum('mastheadHeroTags', 'ernestdefoe-masthead.hero_tags', 'boolval')
         // read by the tags page

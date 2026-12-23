@@ -309,6 +309,19 @@ export default [
       };
     }, 62)
 
+    // Read by the discussion page's banner (serialised as mastheadCover).
+    .setting(
+      () => ({
+        setting: K('cover'),
+        label: t('cover.label'),
+        help: t('cover.help'),
+        type: 'select',
+        options: { fill: t('cover.fill'), whole: t('cover.whole') },
+        default: 'fill',
+      }),
+      61.9
+    )
+
     // Read by the discussion page's scrubber rail (serialised as mastheadScrubber).
     .setting(
       () => ({

@@ -206,16 +206,42 @@
 }
 
 .MastheadLead {
+  display: block;
   aspect-ratio: 16 / 7;
   background: var(--mh-tone);
   overflow: hidden;
   border-radius: calc(var(--mh-radius) - 1px) calc(var(--mh-radius) - 1px) 0 0;
+  // A link to the full picture (its copy in the post is hidden).
+  cursor: zoom-in;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  // Inside the frame: overflow: hidden would clip an outline drawn outside it.
+  &:focus-visible {
+    outline: 2px solid var(--mh-accent);
+    outline-offset: -4px;
+  }
+}
+
+// "Show the whole picture": the picture's own shape (set inline from its
+// width and height, so the frame is sized before it loads), never taller
+// than the picture itself or most of the screen, the rest of the width a
+// quiet background. A picture of unknown size gets a 16:9 frame.
+.MastheadLead--whole {
+  // A definite width: with an automatic one, max-height would carry over
+  // through the aspect ratio and narrow the frame to the picture.
+  width: 100%;
+  aspect-ratio: var(--mh-lead-ratio, 16 / 9);
+  max-height: ~"min(var(--mh-lead-h, 100vh), 70vh, 640px)";
+  background: var(--mh-line-soft);
+
+  img {
+    object-fit: contain;
   }
 }
 
