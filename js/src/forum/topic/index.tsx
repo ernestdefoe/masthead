@@ -244,7 +244,27 @@ export default function topic() {
       const block = img.closest('p');
       if (block && !block.textContent?.trim() && block.querySelectorAll('img, video, iframe, audio, object').length === 1) {
         block.classList.add('MastheadLead-source');
+        return;
       }
+
+      // A post formatted without paragraphs puts the picture between line
+      // breaks instead: hide the ones that only separated it from the text,
+      // after it, or before it when it ends the post.
+      const holder = (img.parentElement?.matches('a') ? img.parentElement : img) as Element;
+      if (!holder.parentElement?.classList.contains('Post-body')) return;
+
+      // The <br>s next to it, and whether nothing but them lies that way.
+      const breaks = (from: ChildNode | null, step: 'nextSibling' | 'previousSibling') => {
+        const found: Element[] = [];
+        let n = from;
+        for (; n && (n.nodeName === 'BR' || (n.nodeType === Node.TEXT_NODE && !n.textContent?.trim())); n = n[step]) {
+          if (n.nodeName === 'BR') found.push(n as Element);
+        }
+        return { found, end: !n };
+      };
+      const after = breaks(holder.nextSibling, 'nextSibling');
+      const hide = after.end ? [...after.found, ...breaks(holder.previousSibling, 'previousSibling').found] : after.found;
+      hide.forEach((br) => br.classList.add('MastheadLead-source'));
     });
   };
 
